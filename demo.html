@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting...</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      max-width: 420px;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p id="status">Opening destination in a new tab...</p>
+    <a
+      id="redirect-link"
+      class="btn"
+      href="https://msu-ssc.egmu-research.org/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open Link Now
+    </a>
+  </div>
+
+  <script>
+    const targetUrl = "https://msu-ssc.egmu-research.org/";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const opened = window.open(targetUrl, "_blank", "noopener,noreferrer");
+      const statusEl = document.getElementById("status");
+
+      if (!opened || opened.closed || typeof opened.closed === "undefined") {
+        statusEl.textContent =
+          "Pop-up blocked by your browser. Click below to open in a new tab:";
+      } else {
+        statusEl.textContent =
+          "Opened in a new tab. You can also click below if needed:";
+      }
+    });
+  </script>
+</body>
+</html>
