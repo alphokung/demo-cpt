@@ -23,16 +23,8 @@
       --tr-navy: #14264f;
       --tr-blue: #1565b8;
       --tr-blue-dark: #0d4a8c;
-      --tr-bg: #eef3fa;
-      --tr-card: #ffffff;
       --tr-surface: #f1f5fb;
-      --tr-text: #1d2433;
       --tr-text-muted: #5b6579;
-      --tr-red: #d93a34;
-      --tr-green: #14804a;
-      --tr-green-bg: #e4f4ea;
-      --tr-orange: #b85500;
-      --tr-orange-bg: #fff0e0;
     }
 
     * { box-sizing: border-box; }
@@ -40,8 +32,8 @@
 
     body {
       font-family: "Anuphan", sans-serif;
-      color: var(--tr-text);
-      background: var(--tr-bg);
+      color: var(--tr-navy);
+      background: #fff;
     }
 
     .material-symbols-outlined {
@@ -56,70 +48,23 @@
     }
 
     .page {
-      max-width: 560px;
+      max-width: 480px;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0 auto;
+      padding: 32px 24px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
     }
 
-    /* ── Blue service banner ── */
-    .banner {
-      padding: 18px 16px 56px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--tr-blue) 0%, var(--tr-blue-dark) 100%);
-    }
-    .banner__title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      font-size: 1.1875rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .banner__title .material-symbols-outlined { font-size: 26px; }
-    .banner__sub {
-      margin: 4px 0 0;
-      font-size: .875rem;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, .85);
-    }
+    .notice { margin: auto 0; text-align: center; }
 
-    /* ── Offline map illustration ── */
-    .map {
-      display: block;
-      width: calc(100% - 32px);
-      height: auto;
-      margin: -40px auto 0;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(13, 74, 140, .16);
-    }
+    .art { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 28px; }
+    .art__lamp { animation: blink 1.6s ease-in-out infinite; }
 
-    /* ── Notice card ── */
-    .notice {
-      margin: 16px 16px 24px;
-      padding: 24px 20px;
-      background: var(--tr-card);
-      border-radius: 24px;
-      box-shadow: 0 4px 16px rgba(20, 38, 79, .07);
-      text-align: center;
-    }
-    .notice__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--tr-orange-bg);
-      color: var(--tr-orange);
-      font-size: .875rem;
-      font-weight: 600;
-    }
-    .notice__badge .material-symbols-outlined { font-size: 18px; }
     .notice__title {
-      margin: 12px 0 8px;
-      font-size: 1.375rem;
+      margin: 0 0 12px;
+      font-size: 1.5rem;
       font-weight: 700;
       line-height: 1.4;
       color: var(--tr-navy);
@@ -127,7 +72,7 @@
     .notice__desc {
       margin: 0;
       font-size: 1rem;
-      line-height: 1.65;
+      line-height: 1.7;
       color: var(--tr-text-muted);
     }
     .nowrap { white-space: nowrap; }
@@ -137,7 +82,7 @@
       display: grid;
       grid-template-columns: 1fr 1px 1fr;
       align-items: center;
-      margin-top: 18px;
+      margin-top: 24px;
       padding: 14px 8px;
       background: var(--tr-surface);
       border-radius: 16px;
@@ -145,7 +90,6 @@
     .window[hidden] { display: none; }
     .window__divider { height: 44px; background: #d9e1ee; }
     .window__label, .window__date { font-size: .875rem; color: var(--tr-text-muted); }
-    .window__date:empty { display: none; }
     .window__value {
       margin-top: 2px;
       font-size: 1.375rem;
@@ -155,75 +99,72 @@
     }
 
     .back-online {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--tr-green-bg);
-      color: var(--tr-green);
+      margin: 16px 0 0;
       font-size: .9375rem;
       font-weight: 600;
-      line-height: 1.5;
-      text-align: left;
+      line-height: 1.6;
+      color: var(--tr-blue);
     }
-    .back-online .material-symbols-outlined { font-size: 20px; font-variation-settings: "FILL" 1; }
 
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--tr-blue);
+      cursor: pointer;
+    }
+    .btn:active { background: var(--tr-blue-dark); }
+    .btn:focus-visible { outline: 3px solid var(--tr-navy); outline-offset: 3px; }
+    .btn .material-symbols-outlined { font-size: 20px; }
 
+    @keyframes blink { 50% { opacity: .25; } }
     @keyframes fade-in-up {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .map, .notice { animation: fade-in-up .4s ease both; }
-    @media (prefers-reduced-motion: reduce) { .map, .notice { animation: none; } }
+    .notice { animation: fade-in-up .4s ease both; }
+    @media (prefers-reduced-motion: reduce) { .notice, .art__lamp { animation: none; } }
   </style>
 </head>
 <body>
   <div class="page">
 
-    <header class="banner">
-      <h1 class="banner__title">
-        <span class="material-symbols-outlined" aria-hidden="true">traffic</span>
-        รายงานสถานการณ์จราจรทั่วไทย
-      </h1>
-      <p class="banner__sub">ดูภาพสดจากกล้องทางหลวงและโดรนทั่วประเทศ</p>
-    </header>
-
-    <!-- แผนที่แบบพักสัญญาณ (ภาพประกอบ) -->
-    <svg class="map" viewBox="0 0 360 180" role="img" aria-label="ภาพประกอบแผนที่จราจรที่ปิดปรับปรุงอยู่">
-      <rect width="360" height="180" fill="#d8ecd9"/>
-      <path d="M0 118 C50 104 78 134 120 142 S190 160 205 180 H0Z" fill="#b9def2"/>
-      <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
-        <path d="M-10 62 C70 52 120 98 185 88 S300 34 372 48"/>
-        <path d="M98 -10 C104 40 165 60 185 88 S205 152 268 190"/>
-        <path d="M185 88 C235 112 300 108 372 132"/>
-      </g>
-      <g fill="#8f9bb0" stroke="#fff" stroke-width="3">
-        <circle cx="52" cy="60" r="8"/>
-        <circle cx="103" cy="30" r="8"/>
-        <circle cx="297" cy="50" r="8"/>
-        <circle cx="300" cy="115" r="8"/>
-        <circle cx="236" cy="163" r="8"/>
-      </g>
-      <circle cx="185" cy="88" r="37" fill="#fff"/>
-      <circle cx="185" cy="88" r="31" fill="#fff0e0"/>
-      <!-- กรวยจราจร -->
-      <g fill="#ef7d16">
-        <path d="M181 68 h8 l13 35 h-34z"/>
-        <rect x="163" y="102" width="44" height="7" rx="3"/>
-      </g>
-      <path d="M176.6 80 h16.8 l3 8 h-22.8z" fill="#fff"/>
-    </svg>
-
     <main class="notice">
-      <span class="notice__badge">
-        <span class="material-symbols-outlined" aria-hidden="true">construction</span>
-        ปิดปรับปรุงชั่วคราว
-      </span>
-      <h2 class="notice__title">บริการดูรายงานจราจรสด<br><span class="nowrap">อยู่ระหว่างการปรับปรุง</span></h2>
+      <svg class="art" viewBox="0 0 300 220" aria-hidden="true">
+        <circle cx="150" cy="110" r="105" fill="#eef4fc"/>
+        <ellipse cx="150" cy="188" rx="112" ry="9" fill="#d5e2f3"/>
+        <!-- เสากล้องจราจร -->
+        <path d="M82 186V58h40" fill="none" stroke="#14264f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="112" y="48" width="48" height="28" rx="8" fill="#1565b8"/>
+        <path d="M160 55l14-6v26l-14-6z" fill="#0d4a8c"/>
+        <circle class="art__lamp" cx="124" cy="62" r="5" fill="#ffb020"/>
+        <!-- กรวยจราจร -->
+        <g fill="#ef7d16">
+          <path d="M175 108h14l24 72h-62z"/>
+          <rect x="140" y="178" width="84" height="11" rx="5"/>
+          <path d="M231 146h8l13 36h-34z"/>
+          <rect x="212" y="180" width="46" height="8" rx="4"/>
+        </g>
+        <g fill="#fff">
+          <path d="M168.3 128h27.4l5 15h-37.4z"/>
+          <path d="M226.5 159h17l3 8h-23z"/>
+        </g>
+      </svg>
+
+      <h1 class="notice__title">ปิดปรับปรุงชั่วคราว</h1>
       <p class="notice__desc">
-        เพื่อปรับปรุงประสิทธิภาพในการให้บริการ<span class="nowrap">ให้ดียิ่งขึ้น</span> <span class="nowrap">ขออภัยในความไม่สะดวก</span>
+        บริการดูรายงานจราจรสด<br>
+        <span class="nowrap">อยู่ระหว่างปรับปรุงประสิทธิภาพ</span><br>
+        <span class="nowrap">ขออภัยในความไม่สะดวก</span>
       </p>
 
       <!-- แสดงเมื่อระบุ ?start=...&end=... -->
@@ -241,12 +182,13 @@
         </div>
       </div>
 
-      <div class="back-online">
-        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-        <span id="back-online-text">กรุณากลับมาใช้งานอีกครั้งในภายหลัง</span>
-      </div>
+      <p class="back-online" id="back-online-text">กรุณากลับมาใช้งานอีกครั้งในภายหลัง</p>
     </main>
 
+    <button class="btn" type="button" onclick="location.reload()">
+      <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+      ลองใหม่อีกครั้ง
+    </button>
 
   </div>
 
@@ -274,7 +216,7 @@
       set('end-date', date(end));
       set('end-time', time(end));
       document.getElementById('window').hidden = false;
-      set('back-online-text', 'ท่านสามารถกลับมาใช้งานได้ตามปกติ หลังวันที่ ' + date(end) + ' เวลา ' + time(end));
+      set('back-online-text', 'ท่านสามารถกลับมาใช้งานได้หลังเวลาดังกล่าว');
     })();
   </script>
 </body>
